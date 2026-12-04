@@ -1,0 +1,559 @@
+@import "tailwindcss";
+@import "./styles/oyama-tokens.css";
+
+@variant dark (&:is(.dark *));
+
+/* 设计系统来自 journal.mahiro.uk（oyama-tokens.css）：陶土色强调、暖调中性色、
+   圆角、发丝线、墨线输入框。页面是平的：没有渐变、毛玻璃和阴影，
+   出现和按下都不位移，动的只有颜色和透明度。 */
+
+@theme {
+    --font-sans:
+        -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei",
+        "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-display:
+        "SF Pro Display", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei",
+        "Noto Sans CJK SC", "Noto Sans SC", "Segoe UI", Helvetica, Arial, sans-serif;
+
+    /* 字号只有四级：13 说明、15 正文、20 小标题、26 页标题 */
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.375rem;
+
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 对和错的颜色：对是浅蓝，错是浅粉。-soft 是浅的那一层，用来描边和填字母块；
+   不带 -soft 的深一档，用在字和勾叉上，白底上才看得清 */
+:root {
+    --right: oklch(60% 0.1 232);
+    --right-soft: #9fd4ee;
+    --wrong: oklch(60% 0.13 358);
+    --wrong-soft: #f6bfce;
+    --on-soft: #2a2327;
+}
+.dark {
+    --right: #9fd4ee;
+    --right-soft: #7fb3ce;
+    --wrong: #f1b3c4;
+    --wrong-soft: #d69faf;
+}
+
+:root {
+    --font-cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB";
+    --hairline: 1px;
+    color-scheme: light;
+}
+.dark {
+    color-scheme: dark;
+}
+@media (min-resolution: 2dppx) {
+    :root {
+        --hairline: 0.5px;
+    }
+}
+
+html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+h1,
+.font-display {
+    font-family: var(--font-display);
+}
+#root {
+    min-height: 100%;
+}
+button {
+    cursor: pointer;
+}
+/* 按钮、标签上的字不参与选中 */
+button,
+.chip {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+.group-heading {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 页面列：和 journal 一样宽 42rem，左右至少留 16px */
+.page-column {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 42rem;
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+@media (max-width: 420px) {
+    .page-column {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+}
+@media (min-width: 768px) {
+    .page-column {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* 顶栏和底栏是不透明的页面底色，底下的内容滚过去时多一条发丝线 */
+.bar {
+    background: var(--bg);
+}
+.bar-top[data-scrolled] {
+    box-shadow: inset 0 calc(-1 * var(--hairline)) 0 var(--border);
+}
+.bar-bottom {
+    box-shadow: inset 0 var(--hairline) 0 var(--border);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 悬停的底色只给鼠标：手指点过之后不会留着一块深色 */
+@layer components {
+    .btn-primary,
+    .btn-tonal,
+    .btn-secondary,
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        height: 2.25rem;
+        padding: 0 1.125rem;
+        font-size: 0.9375rem;
+        line-height: 1.375rem;
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        border: none;
+        border-radius: var(--radius-full);
+        white-space: nowrap;
+        transition:
+            background-color var(--duration-quick) var(--ease-standard),
+            color var(--duration-quick) var(--ease-standard),
+            opacity var(--duration-quick) var(--ease-standard);
+    }
+    .btn-primary {
+        color: var(--on-accent);
+        background-color: var(--accent);
+    }
+    .btn-primary:active:not(:disabled) {
+        background-color: var(--accent-hover);
+    }
+    @media (hover: hover) {
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--accent-hover);
+        }
+    }
+    .btn-tonal {
+        color: var(--on-accent-subtle);
+        background-color: var(--accent-subtle);
+    }
+    .btn-tonal:active:not(:disabled) {
+        background-color: var(--accent-subtle-hover);
+    }
+    @media (hover: hover) {
+        .btn-tonal:hover:not(:disabled) {
+            background-color: var(--accent-subtle-hover);
+        }
+    }
+    .btn-secondary {
+        color: var(--text);
+        background-color: var(--surface-muted);
+    }
+    .btn-secondary:active:not(:disabled) {
+        background-color: var(--surface-pressed);
+    }
+    @media (hover: hover) {
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--surface-pressed);
+        }
+    }
+    .btn-ghost {
+        height: 2rem;
+        padding: 0 0.625rem;
+        color: var(--text-muted);
+        background-color: transparent;
+    }
+    .btn-ghost:active:not(:disabled) {
+        color: var(--text);
+        background-color: var(--surface-hover);
+    }
+    @media (hover: hover) {
+        .btn-ghost:hover:not(:disabled) {
+            color: var(--text);
+            background-color: var(--surface-hover);
+        }
+    }
+    .btn-lg {
+        height: 2.75rem;
+        padding: 0 1.5rem;
+    }
+    :is(.btn-primary, .btn-tonal, .btn-secondary, .btn-ghost):disabled {
+        opacity: var(--opacity-disabled);
+        cursor: not-allowed;
+    }
+
+    /* 输入框是一条线：聚焦时一笔墨从左往右画过去 */
+    .input-base {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.625rem 0 0.5rem;
+        font: inherit;
+        font-size: 1rem;
+        line-height: 1.375rem;
+        color: var(--text);
+        background-color: transparent;
+        background-image: var(--ink-run), var(--ink-rule);
+        background-repeat: no-repeat;
+        background-size:
+            200% 6px,
+            100% 6px;
+        background-position:
+            100% 100%,
+            0 100%;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        transition: background-position var(--duration-ink) var(--ease-ink);
+    }
+    .input-base::placeholder {
+        color: var(--text-muted);
+    }
+    .input-base:focus {
+        background-position:
+            0 100%,
+            0 100%;
+    }
+    textarea.input-base {
+        resize: vertical;
+        min-height: 7rem;
+    }
+}
+
+/* 一组行之间的发丝线，第一行上面和最后一行下面都没有 */
+.rows > * {
+    position: relative;
+}
+.rows > * + *::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: var(--row-bleed, 0px);
+    height: var(--hairline);
+    background-color: var(--border);
+    pointer-events: none;
+}
+.row-bleed {
+    --row-bleed: 0.75rem;
+    width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+}
+.row-button {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.5rem;
+    padding-block: 0.75rem;
+    text-align: start;
+    border-radius: var(--radius-md);
+    transition: background-color var(--duration-quick) var(--ease-standard);
+}
+.row-button:active {
+    background: var(--surface-hover);
+}
+@media (hover: hover) {
+    .row-button:hover {
+        background: var(--surface-hover);
+    }
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+        background-color var(--duration-quick) var(--ease-standard),
+        color var(--duration-quick) var(--ease-standard);
+    --c: var(--text-muted);
+    color: var(--c);
+    background: color-mix(in oklch, var(--c) 9%, transparent);
+}
+.chip-on {
+    --c: var(--accent-ink);
+}
+.chip-off {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c) 25%, transparent);
+}
+@media (hover: hover) {
+    button.chip-off:hover {
+        --c: var(--text);
+    }
+}
+
+.tone-danger {
+    color: var(--danger);
+}
+.tone-right {
+    color: var(--right);
+}
+.tone-wrong {
+    color: var(--wrong);
+}
+.tone-accent {
+    color: var(--accent-ink);
+}
+
+/* 选项：一张描边的圆角卡片，字母在左边的小方块里；选中描陶土色，
+   判完后对的描浅蓝、选错的描浅粉，其余变淡 */
+.option-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 3.5rem;
+    text-align: start;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+    transition:
+        background-color var(--duration-quick) var(--ease-standard),
+        box-shadow var(--duration-quick) var(--ease-standard),
+        opacity var(--duration-base) var(--ease-standard);
+}
+@media (hover: hover) {
+    .option-card:hover:not(:disabled) {
+        background: var(--surface-muted);
+        box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+}
+.option-card:disabled {
+    cursor: default;
+}
+.option-key {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-muted);
+    transition:
+        background-color var(--duration-quick) var(--ease-standard),
+        color var(--duration-quick) var(--ease-standard);
+}
+.option-mark {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    flex-shrink: 0;
+}
+.option-card[data-picked] {
+    background: var(--accent-subtle);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.option-card[data-picked] .option-key {
+    color: var(--on-accent);
+    background: var(--accent);
+}
+.option-card[data-state="right"] {
+    background: color-mix(in oklch, var(--right-soft) 16%, var(--surface));
+    box-shadow: inset 0 0 0 1.5px var(--right-soft);
+}
+.option-card[data-state="right"] .option-key {
+    color: var(--on-soft);
+    background: var(--right-soft);
+}
+.option-card[data-state="right"] .option-mark {
+    color: var(--right);
+}
+.option-card[data-state="wrong"] {
+    background: color-mix(in oklch, var(--wrong-soft) 18%, var(--surface));
+    box-shadow: inset 0 0 0 1.5px var(--wrong-soft);
+}
+.option-card[data-state="wrong"] .option-key {
+    color: var(--on-soft);
+    background: var(--wrong-soft);
+}
+.option-card[data-state="wrong"] .option-mark {
+    color: var(--wrong);
+}
+.option-card[data-state="dim"] {
+    opacity: 0.55;
+}
+
+.progress-track {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--surface-pressed);
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width var(--duration-slow) var(--ease-out);
+}
+
+/* 换页和答案出现：原地淡入，不位移 */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+.fade-in {
+    animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+/* 勾和叉是一笔画出来的 */
+@keyframes stroke-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+.stroke-draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: stroke-draw var(--duration-slow) var(--ease-ink) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fade-in,
+    .stroke-draw path {
+        animation: none;
+    }
+    .progress-fill,
+    .input-base {
+        transition: none;
+    }
+}
+
+/* 题图：画布宽 360，最宽放到 26rem，再大字就比正文大了 */
+.figure {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-inline: auto;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+}
+.figure text {
+    fill: var(--text);
+    font-size: 11.5px;
+}
+.figure .fig-muted {
+    fill: var(--text-muted);
+}
+/* 压在线上的字：用页面底色描一圈，把线断开 */
+.figure .fig-halo {
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* 题干和答案里的表：只有横向的发丝线，表头用小号灰字 */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    font-variant-numeric: tabular-nums;
+}
+.data-table th {
+    text-align: start;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: var(--hairline) solid var(--border-strong);
+    white-space: nowrap;
+}
+.data-table td {
+    padding: 0.5625rem 1rem 0.5625rem 0;
+    border-bottom: var(--hairline) solid var(--border);
+    vertical-align: top;
+    white-space: nowrap;
+}
+.data-table td:empty::after {
+    content: "\00a0";
+}
+.data-table :is(th, td):last-child {
+    padding-right: 0;
+    white-space: normal;
+}
+.data-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* 导出的二维码：白底的圆角纸片，深色模式下也是白的 */
+.qr-panel {
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    box-shadow: inset 0 0 0 var(--hairline) var(--border);
+    line-height: 0;
+}
+.qr-panel svg {
+    width: min(232px, 60vw);
+    height: auto;
+}
+/* 导入时的摄像头画面：方的，圆角 */
+.scan-view {
+    width: min(20rem, 100%);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    background: var(--surface-muted);
+}

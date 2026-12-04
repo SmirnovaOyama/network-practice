@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "network-review",
+  "compatibility_date": "2026-11-01",
+  // 自定义域名不写在这里：npm run deploy 会从不进仓库的 .domain 文件里读（一行一个）
+  // 纯静态站：Worker 只负责把 dist 里的文件发出去
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
