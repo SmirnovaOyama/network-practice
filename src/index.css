@@ -147,6 +147,38 @@ textarea:focus-visible {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* 首页底下的两栏：当前一栏是陶土色，另一栏灰色，只差这一个颜色；按下去图标缩一点 */
+.tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.5rem 0 0.375rem;
+    color: var(--text-muted);
+    border-radius: var(--radius-lg);
+    transition: color var(--duration-base) var(--ease-standard);
+}
+.tab[aria-current] {
+    color: var(--accent-ink);
+}
+.tab-ico {
+    display: grid;
+    place-items: center;
+    transition: scale var(--duration-quick) var(--ease-standard);
+}
+.tab:active .tab-ico {
+    scale: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tab-ico {
+        transition: none;
+    }
+    .tab:active .tab-ico {
+        scale: none;
+    }
+}
+
 /* 悬停的底色只给鼠标：手指点过之后不会留着一块深色 */
 @layer components {
     .btn-primary,
@@ -370,7 +402,7 @@ textarea:focus-visible {
         opacity var(--duration-base) var(--ease-standard);
 }
 @media (hover: hover) {
-    .option-card:hover:not(:disabled) {
+    button.option-card:hover:not(:disabled) {
         background: var(--surface-muted);
         box-shadow: inset 0 0 0 1px var(--border-strong);
     }
@@ -501,6 +533,41 @@ textarea:focus-visible {
     stroke: var(--bg);
     stroke-width: 5px;
     stroke-linejoin: round;
+}
+
+/* 等宽的一块：长除法、逐位相加这类要对齐的算式 */
+.mono-block {
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-muted);
+}
+/* 一行行二进制：前缀加粗，边界画一条细线，后面的位变淡 */
+.bits th {
+    padding: 0.125rem 0.875rem 0.125rem 0;
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-align: start;
+    white-space: nowrap;
+    color: var(--text-muted);
+}
+.bits td {
+    padding: 0.125rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    font-weight: 600;
+    white-space: pre;
+}
+.bits .bits-rest {
+    margin-inline-start: 0.25rem;
+    padding-inline-start: 0.25rem;
+    border-inline-start: 1.5px solid var(--illustration-line);
+    font-weight: 400;
+    color: var(--text-muted);
 }
 
 /* 题干和答案里的表：只有横向的发丝线，表头用小号灰字 */

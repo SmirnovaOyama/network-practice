@@ -4,18 +4,18 @@ import type { FigId } from '../data/types';
 /* 十幅题图，按设计系统重画：设备是陶土色的线稿，连线是灰线，字用页面的字。
    画布统一宽 360，在手机上接近原大，字不会缩得看不清。 */
 
-const INK = 'var(--illustration-line)';
-const WASH = 'var(--illustration-wash)';
-const WIRE = 'var(--border-strong)';
+export const INK = 'var(--illustration-line)';
+export const WASH = 'var(--illustration-wash)';
+export const WIRE = 'var(--border-strong)';
 
-const Fig: React.FC<{ h: number; label: string; children: React.ReactNode }> = ({ h, label, children }) => (
+export const Fig: React.FC<{ h: number; label: string; children: React.ReactNode }> = ({ h, label, children }) => (
     <svg viewBox={`0 0 360 ${h}`} role="img" aria-label={label} className="figure">
         {children}
     </svg>
 );
 
 type Anchor = 'start' | 'middle' | 'end';
-const T: React.FC<{ x: number; y: number; a?: Anchor; muted?: boolean; size?: number; halo?: boolean; children: React.ReactNode }> = ({
+export const T: React.FC<{ x: number; y: number; a?: Anchor; muted?: boolean; size?: number; halo?: boolean; children: React.ReactNode }> = ({
     x,
     y,
     a = 'middle',
@@ -29,35 +29,35 @@ const T: React.FC<{ x: number; y: number; a?: Anchor; muted?: boolean; size?: nu
     </text>
 );
 
-const Wire: React.FC<{ d: string }> = ({ d }) => (
+export const Wire: React.FC<{ d: string }> = ({ d }) => (
     <path d={d} fill="none" stroke={WIRE} strokeWidth={1.25} strokeLinecap="round" strokeLinejoin="round" />
 );
 
-const dev = { stroke: INK, strokeWidth: 1.4, fill: WASH, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+export const dev = { stroke: INK, strokeWidth: 1.4, fill: WASH, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const glyph = { stroke: INK, strokeWidth: 1.4, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-const Host: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Host: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <g>
         <rect x={x - 11} y={y - 10} width={22} height={15} rx={3} {...dev} />
         <path d={`M${x} ${y + 5}v4.5M${x - 6} ${y + 10}h12`} {...glyph} />
     </g>
 );
 
-const Switch: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Switch: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <g>
         <rect x={x - 17} y={y - 10} width={34} height={20} rx={5} {...dev} />
         <path d={`M${x - 8} ${y - 3.5}h16m-3-2.5 3 2.5-3 2.5M${x + 8} ${y + 3.5}h-16m3-2.5-3 2.5 3 2.5`} {...glyph} />
     </g>
 );
 
-const Hub: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Hub: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <g>
         <rect x={x - 17} y={y - 10} width={34} height={20} rx={5} {...dev} />
         <path d={`M${x - 8} ${y}h16m-3-2.5 3 2.5-3 2.5`} {...glyph} />
     </g>
 );
 
-const Router: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Router: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <g>
         <circle cx={x} cy={y} r={13} {...dev} />
         <path
@@ -67,14 +67,14 @@ const Router: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     </g>
 );
 
-const Server: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Server: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <g>
         <rect x={x - 8} y={y - 12} width={16} height={24} rx={3} {...dev} />
         <path d={`M${x - 4} ${y - 6}h8M${x - 4} ${y - 1}h8`} {...glyph} />
     </g>
 );
 
-const Cloud: React.FC<{ x: number; y: number; children?: React.ReactNode }> = ({ x, y, children }) => (
+export const Cloud: React.FC<{ x: number; y: number; children?: React.ReactNode }> = ({ x, y, children }) => (
     <g>
         <path
             d={`M${x - 22} ${y + 13}a11 11 0 0 1-1-21.9a13 13 0 0 1 24-5a10 10 0 0 1 17 8a9.5 9.5 0 0 1-2 18.9z`}
@@ -97,7 +97,7 @@ const Box: React.FC<{ x: number; y: number; w: number; h: number; children?: Rea
 );
 
 /** 带箭头的线，箭头是两笔，不填色 */
-const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; color?: string }> = ({ x1, y1, x2, y2, color = 'var(--text)' }) => {
+export const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; color?: string }> = ({ x1, y1, x2, y2, color = 'var(--text)' }) => {
     const a = Math.atan2(y2 - y1, x2 - x1);
     const tip = (s: number) => `${(x2 - 6.5 * Math.cos(a + s)).toFixed(1)} ${(y2 - 6.5 * Math.sin(a + s)).toFixed(1)}`;
     return (

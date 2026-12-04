@@ -4,16 +4,8 @@ import type { Question } from '../data/types';
 import { go } from '../lib/router';
 import { ensureRun, grade, pickOption, setHome, setLabel, showAnswer, useRun, type Mark } from '../lib/run';
 import { Blocks } from '../components/Blocks';
+import { LETTERS, OptionText, TAG_NOTE, sourceLine } from '../components/QuestionParts';
 import { Icon, Progress, TopBar } from '../components/ui';
-
-const LETTERS = 'ABCD';
-
-/** 题号旁的出处：「来源于原题 40，课件的第 57 页」。出处栏只写了题型的（选择题、简答题），只说课件页码 */
-function sourceLine(q: Question): string {
-    const slides = `课件的第 ${q.slides} 页`;
-    if (/^[^\d]*题$/.test(q.source) && !q.source.startsWith('课')) return `来源于${slides}`;
-    return `来源于${/^[\dA-Za-z]/.test(q.source) ? ' ' : ''}${q.source}，${slides}`;
-}
 
 const Options: React.FC<{ q: Question; mark: Mark | undefined }> = ({ q, mark }) => {
     const judged = mark?.ok !== undefined;
@@ -30,14 +22,7 @@ const Options: React.FC<{ q: Question; mark: Mark | undefined }> = ({ q, mark })
                         onClick={() => pickOption(q.id, i, i === q.correct)}
                     >
                         <span className="option-key">{LETTERS[i]}</span>
-                        <span className="min-w-0 flex-1 text-sm leading-[1.5rem] break-words">
-                            {/* 顿号隔开的几项各自不拆行，要换行就在顿号后面换 */}
-                            {text.split(/(?<=、)/).map((part, n) => (
-                                <span key={n} className="inline-block max-w-full">
-                                    {part}
-                                </span>
-                            ))}
-                        </span>
+                        <OptionText text={text} />
                         {(state === 'right' || state === 'wrong') && (
                             <span className="option-mark stroke-draw">{state === 'right' ? <Icon.check /> : <Icon.cross />}</span>
                         )}
@@ -47,8 +32,6 @@ const Options: React.FC<{ q: Question; mark: Mark | undefined }> = ({ q, mark })
         </div>
     );
 };
-
-const TAG_NOTE = { 校注: '校注：原课件此处有误，已按题干更正。', 补充: '补充：课件没有给出答案，以下为另行推算。' } as const;
 
 const Answer: React.FC<{ q: Question; mark: Mark }> = ({ q, mark }) => {
     // 题干长的时候答案在屏幕下面：刚翻开就把它滚进来；翻回已经看过的题不滚
@@ -74,6 +57,14 @@ const Answer: React.FC<{ q: Question; mark: Mark }> = ({ q, mark }) => {
             <div className="mt-2">
                 <Blocks blocks={q.answer} />
             </div>
+        )}
+        {q.explain.length > 0 && (
+            <>
+                <h3 className="group-heading mt-8">详解</h3>
+                <div className="mt-2">
+                    <Blocks blocks={q.explain} />
+                </div>
+            </>
         )}
     </section>
     );

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/* 地址用 # 后面的一段：空是首页，c/3 是第 3 章，p/c3/3.05 是在第 3 章里做 3.05，done/c3 是这一轮的结果，
+/* 地址用 # 后面的一段：空是首页（练习），learn 是学习，learn/3 是读第 3 章的题和答案，c/3 是第 3 章，p/c3/3.05 是在第 3 章里做 3.05，done/c3 是这一轮的结果，
    export 和 scan 是导出和导入做题记录，import/… 是扫系统相机打开的导入地址 */
 
 const read = () => decodeURIComponent(location.hash.replace(/^#\/?/, ''));

@@ -42,6 +42,8 @@ function idsOf(set: string): string[] {
     if (/^c\d$/.test(set)) return inChapter(Number(set[1])).map((x) => x.id);
     if (set === 'choice') return questions.filter(isChoice).map((x) => x.id);
     if (set === 'wrong') return wrongIds(getSaved());
+    if (set === 'done') return questions.filter((x) => getSaved().q[x.id]).map((x) => x.id);
+    if (set === 'todo') return questions.filter((x) => !getSaved().q[x.id]).map((x) => x.id);
     if (set === 'all') return questions.map((x) => x.id);
     return [];
 }
@@ -51,7 +53,7 @@ export function setLabel(set: string): string {
         const c = chapters[Number(set[1]) - 1];
         return c ? `第 ${c.no} 章 ${c.title}` : '';
     }
-    return { all: '全部习题', choice: '选择题', wrong: '错题', redo: '再练一遍' }[set] ?? '';
+    return { all: '全部习题', choice: '选择题', wrong: '错题', done: '做过的题', todo: '没做的题', redo: '再练一遍' }[set] ?? '';
 }
 
 /** 一轮结束或中途退出后回到哪一页 */

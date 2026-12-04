@@ -1,4 +1,5 @@
 import React from 'react';
+import { go } from '../lib/router';
 
 type IconProps = { size?: number; className?: string };
 
@@ -87,4 +88,61 @@ export const Row: React.FC<{ onClick: () => void; title: React.ReactNode; detail
         {trail && <span className="shrink-0 text-xs text-muted tabular">{trail}</span>}
         <Icon.chevron className="text-[var(--text-disabled)] shrink-0" />
     </button>
+);
+
+/* 两栏的图标是自己画的：一本摊开的书，一支铅笔。和别的图标同一种线，画得大一些 */
+const tabIcon = (children: React.ReactNode) => (
+    <svg
+        width={30}
+        height={30}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+    >
+        {children}
+    </svg>
+);
+
+const TABS = [
+    {
+        id: 'learn',
+        path: 'learn',
+        label: '学习',
+        icon: tabIcon(
+            <>
+                <path d="M12 6.6C10.2 5.2 7.4 4.6 3.5 4.9v12.9c3.9-.3 6.7.4 8.5 2" />
+                <path d="M12 6.6c1.8-1.4 4.6-2 8.5-1.7v12.9c-3.9-.3-6.7.4-8.5 2" />
+                <path d="M12 6.6v13.2" />
+            </>,
+        ),
+    },
+    {
+        id: 'practice',
+        path: '',
+        label: '练习',
+        icon: tabIcon(
+            <g transform="rotate(45 12 12)">
+                <path d="M9.6 5.4a2.4 2.4 0 0 1 4.8 0v10.2L12 20.8l-2.4-5.2z" />
+                <path d="M9.6 8.6h4.8" />
+            </g>,
+        ),
+    },
+] as const;
+
+/** 首页底下的两栏：学习是把题和答案摊开来读，练习是做题 */
+export const TabBar: React.FC<{ current: (typeof TABS)[number]['id'] }> = ({ current }) => (
+    <nav className="bar bar-bottom fixed inset-x-0 bottom-0 z-20" aria-label="栏目">
+        <div className="page-column flex">
+            {TABS.map((t) => (
+                <button key={t.id} className="tab" aria-current={t.id === current ? 'page' : undefined} onClick={() => go(t.path)}>
+                    <span className="tab-ico">{t.icon}</span>
+                    <span className="text-xs leading-4 font-medium">{t.label}</span>
+                </button>
+            ))}
+        </div>
+    </nav>
 );

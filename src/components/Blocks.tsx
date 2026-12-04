@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Block } from '../data/types';
+import { Bits, ChainFig, ChartFig, FieldsFig, RangesFig, SeqFig, StackFig, WaveFig } from './diagrams';
 import { Figure } from './figures';
 
 /** 题干或答案的正文：段落、小问、表格和图依次排下去 */
@@ -15,10 +16,33 @@ export const Blocks: React.FC<{ blocks: Block[] }> = ({ blocks }) => (
                         ))}
                     </ul>
                 );
-            if ('fig' in b)
+            if ('mono' in b)
+                return (
+                    <pre key={i} className="mono-block">
+                        {b.mono.join('\n')}
+                    </pre>
+                );
+            if ('bits' in b) return <Bits key={i} rows={b.bits} />;
+            if (!('table' in b))
                 return (
                     <div key={i} className="py-2">
-                        <Figure id={b.fig} />
+                        {'fig' in b ? (
+                            <Figure id={b.fig} />
+                        ) : 'seq' in b ? (
+                            <SeqFig seq={b.seq} />
+                        ) : 'fields' in b ? (
+                            <FieldsFig fields={b.fields} />
+                        ) : 'chart' in b ? (
+                            <ChartFig chart={b.chart} />
+                        ) : 'stack' in b ? (
+                            <StackFig columns={b.stack} />
+                        ) : 'ranges' in b ? (
+                            <RangesFig ranges={b.ranges} />
+                        ) : 'wave' in b ? (
+                            <WaveFig wave={b.wave} />
+                        ) : (
+                            <ChainFig chain={b.chain} />
+                        )}
                     </div>
                 );
             return (

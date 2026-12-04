@@ -3,7 +3,7 @@ import { chapters, inChapter, isChoice, questions } from '../data/questions';
 import { go } from '../lib/router';
 import { firstUndone, startRun, wrongIds } from '../lib/run';
 import { resetAll, useSaved } from '../lib/store';
-import { Progress, Row } from '../components/ui';
+import { Progress, Row, TabBar } from '../components/ui';
 
 export const Home: React.FC = () => {
     const saved = useSaved();
@@ -14,10 +14,11 @@ export const Home: React.FC = () => {
     const choices = questions.filter(isChoice);
 
     return (
-        <main className="page-column fade-in pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] pb-16">
-            <h1 className="text-[1.625rem] leading-8 font-semibold tracking-[-0.02em]">计算机网络习题</h1>
+        <>
+        <main className="page-column fade-in pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] pb-[calc(env(safe-area-inset-bottom,0px)+7.5rem)]">
+            <h1 className="sr-only">计算机网络习题</h1>
 
-            <section className="mt-8">
+            <section>
                 <p className="flex items-baseline gap-2">
                     <span className="font-display tabular text-[3.25rem] leading-none font-light tracking-[-0.035em]">{done}</span>
                     <span className="text-sm text-muted">/ {questions.length} 题已做{done > 0 && `，答对 ${right} 题`}</span>
@@ -55,6 +56,8 @@ export const Home: React.FC = () => {
                 <div className="rows flex flex-col">
                     <Row onClick={() => startRun('choice')} title="选择题" trail={`${choices.length} 题`} />
                     {wrong.length > 0 && <Row onClick={() => startRun('wrong')} title="错题" trail={`${wrong.length} 题`} />}
+                    {done > 0 && <Row onClick={() => startRun('done')} title="做过的题" trail={`${done} 题`} />}
+                    {done < questions.length && <Row onClick={() => startRun('todo')} title="没做的题" trail={`${questions.length - done} 题`} />}
                 </div>
             </section>
 
@@ -99,5 +102,7 @@ export const Home: React.FC = () => {
                 )}
             </footer>
         </main>
+        <TabBar current="practice" />
+        </>
     );
 };
