@@ -84,9 +84,16 @@ h1,
 button {
     cursor: pointer;
 }
-/* 按钮、标签上的字不参与选中 */
+/* 界面上的字不参与选中，长按、拖动时不会像网页那样蓝了一片：按钮、标签、顶栏底栏、分组标题、选项、图。
+   题干、答案、详解和笔记的正文照常可以选中复制 */
 button,
-.chip {
+.chip,
+header,
+nav,
+.group-heading,
+.option-card,
+.figure,
+.ui-text {
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -623,4 +630,76 @@ textarea:focus-visible {
     object-fit: cover;
     border-radius: var(--radius-xl);
     background: var(--surface-muted);
+}
+
+/* 学习笔记 */
+/* 重点：和课件里标红一样，陶土色加粗，不铺底色 */
+mark.key {
+    background: none;
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+/* 笔记里一节中的小标题 */
+.note-heading {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    font-weight: 600;
+}
+.note-heading:first-child {
+    margin-top: 0;
+}
+/* 条目前面一个小短横，和段落区分开 */
+.note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.note-list > li {
+    position: relative;
+    padding-inline-start: 1rem;
+}
+.note-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0.125rem;
+    top: 0.78rem;
+    width: 0.4375rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--text-disabled);
+}
+/* 自己划的重点：像荧光笔那样给字铺一层浅陶土色，跟着换行一行行铺 */
+.point {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.point-text {
+    border-radius: 4px;
+    padding: 0.0625rem 0.125rem;
+    margin: 0 -0.125rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color var(--duration-base) var(--ease-standard);
+}
+.point[data-marked] .point-text {
+    background: var(--accent-subtle-hover);
+}
+/* 段落里的题号：可以点，陶土色 */
+.link-inline {
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+/* 笔记里的表：第一列是短短的名字不折行，后面几列都可以折行，手机上不用横着拖 */
+.notes .data-table :is(th, td) {
+    white-space: normal;
+}
+.notes .data-table :is(th, td):first-child {
+    white-space: nowrap;
+}
+.notes .data-table :is(th, td):not(:last-child) {
+    min-width: 3em;
 }

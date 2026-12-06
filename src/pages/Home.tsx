@@ -19,7 +19,7 @@ export const Home: React.FC = () => {
             <h1 className="sr-only">计算机网络习题</h1>
 
             <section>
-                <p className="flex items-baseline gap-2">
+                <p className="ui-text flex items-baseline gap-2">
                     <span className="font-display tabular text-[3.25rem] leading-none font-light tracking-[-0.035em]">{done}</span>
                     <span className="text-sm text-muted">/ {questions.length} 题已做{done > 0 && `，答对 ${right} 题`}</span>
                 </p>
@@ -69,7 +69,7 @@ export const Home: React.FC = () => {
                 </div>
             </section>
 
-            <footer className="mt-12 text-xs text-muted">
+            <footer className="ui-text mt-12 text-xs text-muted">
                 {confirming ? (
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <span>

@@ -24,7 +24,7 @@ export const Done: React.FC<{ set: string }> = ({ set }) => {
         <>
             <TopBar title={setLabel(set)} onBack={() => go(setHome(set))} />
             <main className="page-column fade-in pt-6 pb-16">
-                <p className="flex items-baseline gap-2">
+                <p className="ui-text flex items-baseline gap-2">
                     <span className="font-display tabular text-[3.25rem] leading-none font-light tracking-[-0.035em]">
                         {answered.length - missed.length}
                     </span>

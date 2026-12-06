@@ -10,6 +10,8 @@ export interface QStat {
 
 export interface Saved {
     q: Record<string, QStat>;
+    /** 自己在学习笔记里划的重点：键是章号和那段话的指纹，值是划下的时间 */
+    marks: Record<string, number>;
 }
 
 const KEY = 'network-review.v1';
@@ -17,11 +19,11 @@ const KEY = 'network-review.v1';
 function load(): Saved {
     try {
         const raw = localStorage.getItem(KEY);
-        if (raw) return { q: {}, ...(JSON.parse(raw) as Partial<Saved>) };
+        if (raw) return { q: {}, marks: {}, ...(JSON.parse(raw) as Partial<Saved>) };
     } catch {
         /* 无痕窗口或存储被禁用时照常使用，只是不保存 */
     }
-    return { q: {} };
+    return { q: {}, marks: {} };
 }
 
 let state = load();
@@ -67,6 +69,22 @@ export function importStates(states: Record<string, boolean>) {
     commit({ ...state, q });
 }
 
+/** 清空做题记录；划的重点留着 */
 export function resetAll() {
-    commit({ q: {} });
+    commit({ ...state, q: {} });
+}
+
+/** 一段话的指纹：段落的字就是它的身份，课件笔记改了字，原来划的就不再算 */
+export function markKey(chapter: number, text: string): string {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+    return `${chapter}:${(h >>> 0).toString(36)}`;
+}
+
+/** 划上或抹掉一段话的重点 */
+export function toggleMark(key: string) {
+    const marks = { ...state.marks };
+    if (marks[key]) delete marks[key];
+    else marks[key] = Date.now();
+    commit({ ...state, marks });
 }

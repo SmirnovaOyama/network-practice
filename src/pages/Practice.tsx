@@ -46,7 +46,7 @@ const Answer: React.FC<{ q: Question; mark: Mark }> = ({ q, mark }) => {
     return (
     <section ref={ref} className="fade-in mt-8 scroll-mt-28" aria-live="polite">
         {isChoice(q) ? (
-            <p className={`text-sm font-semibold ${mark.ok ? 'tone-right' : 'tone-wrong'}`}>
+            <p className={`ui-text text-sm font-semibold ${mark.ok ? 'tone-right' : 'tone-wrong'}`}>
                 {mark.ok ? '答对了' : `没答对，正确答案是 ${LETTERS[q.correct!]}`}
             </p>
         ) : (
@@ -134,7 +134,7 @@ export const Practice: React.FC<{ set: string; id: string }> = ({ set, id }) => 
             </TopBar>
 
             <main key={id} className="page-column fade-in pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+7rem)]">
-                <p className="flex flex-wrap items-baseline gap-x-3 text-xs">
+                <p className="ui-text flex flex-wrap items-baseline gap-x-3 text-xs">
                     <span className="font-semibold tabular tone-accent">{q.id}</span>
                     <span className="text-muted">{sourceLine(q)}</span>
                 </p>

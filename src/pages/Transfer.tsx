@@ -13,7 +13,7 @@ export const Export: React.FC = () => {
     return (
         <>
             <TopBar title="导出" onBack={() => go('')} />
-            <main className="page-column fade-in flex flex-col items-center pt-8 pb-16 text-center">
+            <main className="ui-text page-column fade-in flex flex-col items-center pt-8 pb-16 text-center">
                 {/* 二维码始终是白底深色，深色模式下也一样，扫码的一方才认得出 */}
                 <div className="qr-panel">
                     <QRCodeSVG value={linkFor(encode(saved))} size={232} level="M" bgColor="#ffffff" fgColor="#1a1714" marginSize={0} />
@@ -92,7 +92,7 @@ export const Scan: React.FC = () => {
     return (
         <>
             <TopBar title="导入" onBack={() => go('')} />
-            <main className="page-column fade-in flex flex-col items-center pt-8 pb-16 text-center">
+            <main className="ui-text page-column fade-in flex flex-col items-center pt-8 pb-16 text-center">
                 {state.step === 'done' ? (
                     <>
                         <span className="tone-right stroke-draw mt-10">
@@ -128,7 +128,7 @@ export const ImportLink: React.FC<{ code: string }> = ({ code }) => {
     return (
         <>
             <TopBar title="导入" onBack={() => go('', true)} />
-            <main className="page-column fade-in flex flex-col items-center pt-16 pb-16 text-center">
+            <main className="ui-text page-column fade-in flex flex-col items-center pt-16 pb-16 text-center">
                 {states && count > 0 ? (
                     <>
                         <p className="text-xl leading-7 font-semibold tracking-[-0.015em]">导入 {count} 题的记录？</p>

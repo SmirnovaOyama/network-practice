@@ -92,9 +92,11 @@ export interface Chain {
     links?: string[];
 }
 
-/** 题干、答案和详解里的一块：一段话、几行小问、一张表或一幅图 */
+/** 题干、答案、详解和学习笔记里的一块：一段话、几行小问、一张表或一幅图。
+    字里的 ==…== 是重点，多半是课件里标红的字；h 是笔记里一小节的标题 */
 export type Block =
     | string
+    | { h: string }
     | { items: string[] }
     | { table: Table }
     | { fig: FigId }
@@ -107,6 +109,25 @@ export type Block =
     | { ranges: Ranges }
     | { wave: Wave }
     | { chain: Chain };
+
+/** 学习笔记里的一节，对应课件的一节，如 2.2 数据通信的基础知识 */
+export interface NoteSection {
+    no: string;
+    title: string;
+    /** 第 9 版课件的页码 */
+    slides: string;
+    blocks: Block[];
+    /** 这一节讲到的练习题 */
+    questions?: string[];
+}
+
+/** notes/ 里一个文件的写法：一章课件的笔记 */
+export interface NoteChapter {
+    no: number;
+    title: string;
+    topics: string;
+    sections: NoteSection[];
+}
 
 export type Tag = '校注' | '补充';
 
